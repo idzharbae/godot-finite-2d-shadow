@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3 uid="uid://ct7t4khsj62g3"]
+
+[ext_resource type="Texture2D" uid="uid://cmfpng05a3ush" path="res://Assets/Basic_Grass_Biom_things.png" id="1_b6knh"]
+[ext_resource type="Script" uid="uid://c7ppwsldlxitc" path="res://Assets/shadow.gd" id="2_5pdl7"]
+[ext_resource type="Shader" uid="uid://c1mpajyhjyagh" path="res://Assets/ShadowShader.gdshader" id="3_40o1x"]
+
+[sub_resource type="Gradient" id="Gradient_v3ul1"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_40o1x"]
+gradient = SubResource("Gradient_v3ul1")
+fill_to = Vector2(0.430199, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_40o1x"]
+shader = ExtResource("3_40o1x")
+shader_parameter/color = Color(0, 0, 0.341176, 0.109804)
+shader_parameter/angle = 0.0
+shader_parameter/max_dist = 50.0
+shader_parameter/gradientTexture = SubResource("GradientTexture2D_40o1x")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_nrn23"]
+polygon = PackedVector2Array(1, 9, 4, 11, 4, 13, 1, 15, -3, 15, -6, 13, -6, 11, -3, 9)
+
+[node name="Tree" type="Node2D"]
+position = Vector2(2.08165e-12, 2.08165e-12)
+script = ExtResource("2_5pdl7")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_40o1x")
+position = Vector2(-2.08165e-12, 0)
+polygon = PackedVector2Array(6, -60, -6, -60, -5, -2, -2, -2.08165e-12, 2, -2.08165e-12, 5, -2)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = -1
+position = Vector2(1, -15)
+occluder = SubResource("OccluderPolygon2D_nrn23")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -15)
+texture = ExtResource("1_b6knh")
+hframes = 4
